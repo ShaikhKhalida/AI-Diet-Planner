@@ -31,7 +31,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173","http://localhost:5173","http://192.168.0.104:5173"],
+    allow_origins=["http://localhost:5173","http://localhost:5173","https://ai-diet-planner-six-olive.vercel.app","http://192.168.0.104:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
