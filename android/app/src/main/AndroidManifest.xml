@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ===================================================== -->
+    <!-- HEALTH CONNECT PERMISSIONS                            -->
+    <!-- ===================================================== -->
+
+    <uses-permission
+        android:name="android.permission.health.READ_STEPS" />
+
+    <uses-permission
+        android:name="android.permission.INTERNET" />
+
+
+    <!-- ===================================================== -->
+    <!-- HEALTH CONNECT PROVIDER                               -->
+    <!-- ===================================================== -->
+
+    <queries>
+
+        <package
+            android:name="com.google.android.apps.healthdata" />
+
+    </queries>
+
+
+    <application
+
+        android:allowBackup="true"
+
+        android:dataExtractionRules="@xml/data_extraction_rules"
+
+        android:fullBackupContent="@xml/backup_rules"
+
+        android:icon="@mipmap/ic_launcher"
+
+        android:label="@string/app_name"
+
+        android:roundIcon="@mipmap/ic_launcher_round"
+
+        android:supportsRtl="true"
+
+        android:usesCleartextTraffic="true"
+
+        android:theme="@style/Theme.AIDietPlannerHealth">
+
+
+        <!-- ================================================= -->
+        <!-- PERMISSION RATIONALE                              -->
+        <!-- Android 13 and lower                              -->
+        <!-- ================================================= -->
+
+        <activity
+
+            android:name=".OnboardingActivity"
+
+            android:exported="true"
+
+            android:permission=
+                "com.google.android.apps.healthdata.permission.START_ONBOARDING">
+
+            <intent-filter>
+
+                <action
+                    android:name=
+                        "androidx.health.ACTION_SHOW_ONBOARDING" />
+
+            </intent-filter>
+
+        </activity>
+
+
+        <!-- ================================================= -->
+        <!-- ANDROID 14+ ONBOARDING                            -->
+        <!-- ================================================= -->
+
+        <activity-alias
+
+            android:name=".UAndAboveOnboardingActivity"
+
+            android:exported="true"
+
+            android:targetActivity=".OnboardingActivity"
+
+            android:permission=
+                "android.permission.health.START_ONBOARDING">
+
+            <intent-filter>
+
+                <action
+                    android:name=
+                        "android.health.connect.action.SHOW_ONBOARDING" />
+
+            </intent-filter>
+
+        </activity-alias>
+
+
+        <!-- ================================================= -->
+        <!-- PERMISSION USAGE / PRIVACY POLICY                 -->
+        <!-- Android 14+                                       -->
+        <!-- ================================================= -->
+
+        <activity-alias
+
+            android:name=".ViewPermissionUsageActivity"
+
+            android:exported="true"
+
+            android:targetActivity=".OnboardingActivity"
+
+            android:permission=
+                "android.permission.START_VIEW_PERMISSION_USAGE">
+
+            <intent-filter>
+
+                <action
+                    android:name=
+                        "android.intent.action.VIEW_PERMISSION_USAGE" />
+
+                <category
+                    android:name=
+                        "android.intent.category.HEALTH_PERMISSIONS" />
+
+            </intent-filter>
+
+        </activity-alias>
+
+
+        <!-- ================================================= -->
+        <!-- EXISTING HEALTH CONNECT ACTIVITY                  -->
+        <!-- ================================================= -->
+
+        <activity
+
+            android:name=".MainActivity"
+
+            android:exported="true"
+
+            android:label="@string/app_name"
+
+            android:theme="@style/Theme.AIDietPlannerHealth"
+
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+
+                <action
+                    android:name="android.intent.action.MAIN" />
+
+                <category
+                    android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+
+        </activity>
+
+
+        <!-- ================================================= -->
+        <!-- EXISTING REACT WEB APP                            -->
+        <!-- ================================================= -->
+
+        <activity
+
+            android:name=".WebAppActivity"
+
+            android:exported="true"
+
+            android:label="@string/app_name"
+
+            android:theme="@style/Theme.AIDietPlannerHealth"
+
+            android:windowSoftInputMode="adjustResize" />
+
+
+    </application>
+
+</manifest>

@@ -1,0 +1,1055 @@
+.profile-page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 12% 8%, rgba(124, 92, 255, 0.12), transparent 28%), radial-gradient(circle at 90% 22%, rgba(56, 189, 248, 0.08), transparent 24%), #070811;
+    color: #f5f5ff;
+}
+
+.profile-content {
+    position: relative;
+    z-index: 2;
+    width: min(1480px, calc(100% - 56px));
+    margin: 0 auto;
+    padding: 34px 0 80px;
+}
+
+.profile-background-glow {
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+    opacity: 0.12;
+}
+
+.glow-one {
+    top: 80px;
+    left: -180px;
+    background: #7c3aed;
+}
+
+.glow-two {
+    right: -180px;
+    bottom: 80px;
+    background: #2563eb;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.profile-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.profile-header-left {
+    min-width: 0;
+}
+
+.profile-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    background: transparent;
+    color: #858ba8;
+    padding: 0;
+    margin-bottom: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.profile-back-button:hover {
+    color: #c4b5fd;
+    transform: translateX(-3px);
+}
+
+.profile-title-row {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.profile-avatar {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 19px;
+    color: #c4b5fd;
+    background: linear-gradient( 145deg, rgba(139, 92, 246, 0.24), rgba(99, 102, 241, 0.08));
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    box-shadow: 0 20px 45px -25px rgba(139, 92, 246, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.profile-kicker {
+    color: #9b8cff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.profile-header h1 {
+    margin: 7px 0 5px;
+    font-size: clamp(36px, 4vw, 52px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+.profile-header p {
+    margin: 0;
+    color: #8f94b2;
+    font-size: 13px;
+}
+
+.profile-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-user-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 7px 12px 7px 7px;
+    border-radius: 13px;
+    border: 1px solid rgba(148, 130, 255, 0.13);
+    background: rgba(255, 255, 255, 0.025);
+    color: #b9bdd5;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-mini-avatar {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.13);
+}
+
+.profile-edit-button,
+.profile-save-button,
+.profile-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    border-radius: 13px;
+    padding: 10px 15px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.profile-edit-button {
+    color: #ddd6fe;
+    background: rgba(124, 58, 237, 0.14);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.profile-edit-button:hover {
+    transform: translateY(-2px);
+    background: rgba(124, 58, 237, 0.23);
+    box-shadow: 0 16px 30px -20px rgba(139, 92, 246, 0.9);
+}
+
+.profile-edit-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.profile-cancel-button {
+    color: #a7abc3;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.profile-cancel-button:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.profile-save-button {
+    color: #fff;
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    background: linear-gradient( 135deg, #7c3aed, #6366f1);
+    box-shadow: 0 15px 35px -22px rgba(124, 58, 237, 0.95);
+}
+
+.profile-save-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px -20px rgba(124, 58, 237, 1);
+}
+
+.profile-save-button:disabled,
+.profile-cancel-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   STATUS
+   ============================================================ */
+
+.profile-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-status-success {
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.07);
+    border: 1px solid rgba(34, 197, 94, 0.18);
+}
+
+.profile-status-error {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.07);
+    border: 1px solid rgba(239, 68, 68, 0.18);
+}
+
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+
+.profile-section {
+    position: relative;
+    padding: 27px;
+    margin-bottom: 18px;
+    border-radius: 23px;
+    background: linear-gradient( 145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018));
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 24px 70px -55px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(18px);
+}
+
+.profile-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient( 110deg, rgba(139, 92, 246, 0.035), transparent 30%);
+}
+
+.profile-section-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 24px;
+}
+
+.profile-section-heading>div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-section-heading>div:last-child>span {
+    color: #8d83c4;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.profile-section-heading h2 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+}
+
+.section-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.account-icon {
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.11);
+}
+
+.body-icon {
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.10);
+}
+
+.diet-icon {
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.09);
+}
+
+.health-icon {
+    color: #fda4af;
+    background: rgba(244, 63, 94, 0.09);
+}
+
+.lifestyle-icon {
+    color: #67e8f9;
+    background: rgba(6, 182, 212, 0.09);
+}
+
+
+/* ============================================================
+   GRID
+   ============================================================ */
+
+.profile-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.profile-field {
+    min-width: 0;
+}
+
+.profile-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #8f94b2;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.profile-input-wrapper {
+    position: relative;
+}
+
+.profile-field input,
+.profile-field select {
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border-radius: 13px;
+    outline: none;
+    color: #e8e9f5;
+    background: rgba(4, 6, 15, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.profile-field input:focus,
+.profile-field select:focus {
+    border-color: rgba(139, 92, 246, 0.65);
+    background: rgba(7, 8, 20, 0.8);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.08);
+}
+
+.profile-field input:disabled,
+.profile-field select:disabled {
+    opacity: 0.68;
+    cursor: default;
+}
+
+.profile-field select {
+    appearance: auto;
+}
+
+.profile-field input::placeholder {
+    color: #555b78;
+}
+
+.profile-readonly-field {
+    min-height: 48px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    border-radius: 13px;
+    color: #858ba7;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 13px;
+}
+
+.profile-readonly-field svg {
+    color: #70678e;
+}
+
+.input-suffix {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    color: #686e8d;
+    font-size: 11px;
+    font-weight: 700;
+    pointer-events: none;
+    text-transform: uppercase;
+}
+
+.profile-input-wrapper input:has(+ .input-suffix) {
+    padding-right: 60px;
+}
+
+
+/* ============================================================
+   HEALTH TOGGLES
+   ============================================================ */
+
+.health-toggle-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.health-toggle {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 14px;
+    border-radius: 15px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.health-toggle:hover:not(.health-toggle-disabled) {
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.25);
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.health-toggle-active {
+    border-color: rgba(139, 92, 246, 0.32);
+    background: rgba(139, 92, 246, 0.075);
+}
+
+.health-toggle-disabled {
+    cursor: default;
+}
+
+.health-toggle-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.health-toggle-info>span {
+    color: #c6c9da;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.health-toggle-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: #fda4af;
+    background: rgba(244, 63, 94, 0.08);
+}
+
+.health-toggle input {
+    display: none;
+}
+
+.custom-switch {
+    position: relative;
+    width: 42px;
+    height: 23px;
+    flex: 0 0 42px;
+    border-radius: 99px;
+    background: #25283a;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: background 0.25s ease;
+}
+
+.custom-switch span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #7d829c;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.health-toggle-active .custom-switch {
+    background: rgba(124, 58, 237, 0.7);
+}
+
+.health-toggle-active .custom-switch span {
+    transform: translateX(19px);
+    background: #fff;
+}
+
+.profile-full-field {
+    position: relative;
+    margin-top: 18px;
+}
+
+
+/* ============================================================
+   INFO CARD
+   ============================================================ */
+
+.profile-info-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 13px;
+    color: #67e8f9;
+    background: rgba(6, 182, 212, 0.045);
+    border: 1px solid rgba(6, 182, 212, 0.11);
+}
+
+.profile-info-card svg {
+    flex: 0 0 auto;
+}
+
+.profile-info-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.profile-info-card strong {
+    color: #b9f4fb;
+    font-size: 11px;
+}
+
+.profile-info-card span {
+    color: #718396;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   SAVE BAR
+   ============================================================ */
+
+.profile-bottom-save {
+    position: sticky;
+    bottom: 18px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 18px;
+    margin-top: 22px;
+    border-radius: 18px;
+    background: rgba(11, 12, 25, 0.88);
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    box-shadow: 0 25px 60px -30px #000;
+    backdrop-filter: blur(20px);
+}
+
+.profile-bottom-save div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.profile-bottom-save strong {
+    color: #ddd6fe;
+    font-size: 12px;
+}
+
+.profile-bottom-save span {
+    color: #767c99;
+    font-size: 10px;
+}
+
+.profile-save-large {
+    min-width: 170px;
+}
+
+
+/* ============================================================
+   LOADING
+   ============================================================ */
+
+.profile-loading {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.profile-loading-orb {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 8px;
+    border-radius: 22px;
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.24);
+    box-shadow: 0 20px 50px -25px rgba(139, 92, 246, 0.8);
+    animation: profile-orb-pulse 2s ease-in-out infinite;
+}
+
+.profile-loading h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.profile-loading p {
+    margin: 0;
+    color: #777d99;
+    font-size: 12px;
+}
+
+@keyframes profile-orb-pulse {
+    0%,
+    100% {
+        transform: translateY(0);
+        box-shadow: 0 20px 50px -25px rgba(139, 92, 246, 0.7);
+    }
+    50% {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 60px -20px rgba(139, 92, 246, 0.95);
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+    .profile-content {
+        width: min(100% - 32px, 760px);
+    }
+    .profile-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .profile-header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 650px) {
+    .profile-content {
+        width: calc(100% - 24px);
+        padding: 24px 0 60px;
+    }
+    .profile-title-row {
+        align-items: flex-start;
+    }
+    .profile-avatar {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+    }
+    .profile-header h1 {
+        font-size: 34px;
+    }
+    .profile-header-right {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .profile-user-pill {
+        width: fit-content;
+    }
+    .profile-edit-button {
+        width: 100%;
+    }
+    .profile-edit-actions {
+        width: 100%;
+    }
+    .profile-edit-actions button {
+        flex: 1;
+    }
+    .profile-section {
+        padding: 20px;
+        border-radius: 19px;
+    }
+    .profile-grid,
+    .health-toggle-grid {
+        grid-template-columns: 1fr;
+    }
+    .profile-bottom-save {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .profile-save-large {
+        width: 100%;
+    }
+}
+
+
+/* ============================================================
+   NUTRITION INTELLIGENCE
+   ============================================================ */
+
+.nutrition-intelligence-section {
+    overflow: hidden;
+}
+
+.nutrition-icon {
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.11);
+    border-color: rgba(139, 92, 246, 0.18);
+}
+
+.nutrition-intelligence-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.nutrition-metric {
+    position: relative;
+    min-height: 128px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 17px;
+    overflow: hidden;
+    background: rgba(4, 6, 15, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.nutrition-metric:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.nutrition-metric::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    right: -35px;
+    bottom: -45px;
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0.22;
+}
+
+.nutrition-metric>span {
+    color: #777d99;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.nutrition-metric strong {
+    margin-top: 7px;
+    color: #f3f2fb;
+    font-size: 29px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.nutrition-metric small {
+    margin-top: 7px;
+    color: #777d99;
+    font-size: 9px;
+}
+
+.nutrition-violet {
+    border-color: rgba(139, 92, 246, 0.18);
+}
+
+.nutrition-blue {
+    border-color: rgba(59, 130, 246, 0.16);
+}
+
+.nutrition-cyan {
+    border-color: rgba(34, 211, 238, 0.15);
+}
+
+.nutrition-green {
+    border-color: rgba(34, 197, 94, 0.15);
+}
+
+
+/* ============================================================
+   MACRO INTELLIGENCE
+   ============================================================ */
+
+.macro-intelligence {
+    position: relative;
+    margin-top: 14px;
+    padding: 18px;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.018);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.macro-intelligence-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.macro-intelligence-header>div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.macro-intelligence-header span {
+    color: #777d99;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.macro-intelligence-header h3 {
+    margin: 0;
+    color: #d7d8e7;
+    font-size: 13px;
+}
+
+.macro-intelligence-header svg {
+    color: #8b5cf6;
+}
+
+.macro-intelligence-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.macro-intelligence-item {
+    min-height: 62px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 13px;
+    background: rgba(4, 6, 15, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.macro-intelligence-item>div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.macro-intelligence-item span {
+    color: #777d99;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.macro-intelligence-item strong {
+    color: #dfe1ef;
+    font-size: 16px;
+}
+
+.macro-intelligence-item strong small {
+    margin-left: 3px;
+    color: #777d99;
+    font-size: 8px;
+}
+
+.macro-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.macro-violet .macro-dot {
+    background: #a78bfa;
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.7);
+}
+
+.macro-blue .macro-dot {
+    background: #60a5fa;
+    box-shadow: 0 0 12px rgba(96, 165, 250, 0.7);
+}
+
+.macro-pink .macro-dot {
+    background: #f472b6;
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.7);
+}
+
+.macro-green .macro-dot {
+    background: #4ade80;
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.7);
+}
+
+
+/* ============================================================
+   GOAL PROGRESS
+   ============================================================ */
+
+.goal-icon {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+    border-color: rgba(245, 158, 11, 0.15);
+}
+
+.goal-progress-top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 18px;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.018);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.goal-progress-top>div:not(.goal-arrow) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.goal-progress-top>div:last-child {
+    text-align: right;
+}
+
+.goal-progress-top span {
+    color: #777d99;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.goal-progress-top strong {
+    color: #f1f2fa;
+    font-size: 23px;
+    letter-spacing: -0.03em;
+}
+
+.goal-arrow {
+    color: #8b5cf6;
+    font-size: 23px;
+    animation: goal-arrow-pulse 2s ease-in-out infinite;
+}
+
+.goal-progress-track {
+    height: 9px;
+    margin-top: 16px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.goal-progress-fill {
+    height: 100%;
+    min-width: 3px;
+    border-radius: inherit;
+    background: linear-gradient( 90deg, #6366f1, #8b5cf6, #a78bfa);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+}
+
+.goal-progress-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 9px;
+}
+
+.goal-progress-footer span {
+    color: #777d99;
+    font-size: 9px;
+}
+
+.goal-progress-footer strong {
+    color: #aaa6d1;
+    font-size: 10px;
+}
+
+@keyframes goal-arrow-pulse {
+    0%,
+    100% {
+        transform: translateX(0);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateX(4px);
+        opacity: 1;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+    .nutrition-intelligence-grid,
+    .macro-intelligence-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .nutrition-intelligence-grid,
+    .macro-intelligence-grid {
+        grid-template-columns: 1fr;
+    }
+    .goal-progress-top {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+    .goal-progress-top>div:last-child {
+        text-align: left;
+    }
+    .goal-arrow {
+        transform: rotate(90deg);
+        justify-self: center;
+    }
+    .goal-progress-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}

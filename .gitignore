@@ -1,0 +1,50 @@
+# ============================================================
+# Python
+# ============================================================
+
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.pyc
+backend/**/*.pyc
+
+# Environment / secrets
+backend/.env
+backend/**/.env
+
+
+# ============================================================
+# React / Vite
+# ============================================================
+
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment / secrets
+frontend/.env
+frontend/.env.*
+
+
+# ============================================================
+# Android / Gradle
+# ============================================================
+
+android/.gradle/
+android/build/
+android/app/build/
+android/**/build/
+
+# Android Studio
+android/.idea/
+android/*.iml
+android/local.properties
+
+
+# ============================================================
+# General
+# ============================================================
+
+*.log
+.DS_Store
+Thumbs.db
