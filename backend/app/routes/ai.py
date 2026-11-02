@@ -1,16 +1,20 @@
 import uuid
+import json
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.profile import HealthProfile
 from app.models.user import User
 from app.models.conversation import ChatConversation, ChatMessage
+from app.models.diet_plan import DietPlan
+
 from app.routes.auth import get_current_user
+from app.routes.diet_plan import create_profile_signature
+
 from app.nutrition.calculator import calculate_nutrition_profile
-from app.services.diet_planner import generate_7_day_plan
 from app.ai.assistant import create_ai_response
 
 
@@ -21,7 +25,7 @@ router = APIRouter(
 
 
 class AIChatRequest(BaseModel):
-    message: str
+    message: str = Field(min_length=1, max_length=2000)
     conversation_id: str | None = None
 
 
@@ -31,6 +35,19 @@ def chat_with_ai(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+
+    message_text = data.message.strip()
+
+    if not message_text:
+        raise HTTPException(
+            status_code=400,
+            detail="Please enter a message."
+        )
+
+    # --------------------------------------------------
+    # 1. GET USER PROFILE
+    # --------------------------------------------------
+
     profile = (
         db.query(HealthProfile)
         .filter(
@@ -42,20 +59,19 @@ def chat_with_ai(
     if not profile:
         raise HTTPException(
             status_code=404,
-            detail=(
-                "Health profile not found. "
-                "Please create your health profile first."
-            )
+            detail="Please create your health profile first."
         )
 
     try:
+
         # --------------------------------------------------
-        # 1. Get or create conversation
+        # 2. GET OR CREATE CONVERSATION
         # --------------------------------------------------
 
         conversation = None
 
         if data.conversation_id:
+
             conversation = (
                 db.query(ChatConversation)
                 .filter(
@@ -74,12 +90,13 @@ def chat_with_ai(
                 )
 
         if not conversation:
-            conversation_id = "CHAT-" + str(uuid.uuid4())[:8].upper()
 
             conversation = ChatConversation(
-                conversation_id=conversation_id,
+                conversation_id=(
+                    "CHAT-" + str(uuid.uuid4())[:8].upper()
+                ),
                 user_id=current_user.user_id,
-                title=data.message[:60]
+                title=message_text[:60]
             )
 
             db.add(conversation)
@@ -87,7 +104,7 @@ def chat_with_ai(
             db.refresh(conversation)
 
         # --------------------------------------------------
-        # 2. Load previous conversation messages
+        # 3. LOAD ONLY LATEST 20 MESSAGES
         # --------------------------------------------------
 
         previous_messages = (
@@ -98,38 +115,75 @@ def chat_with_ai(
                 ChatMessage.user_id
                 == current_user.user_id
             )
-            .order_by(ChatMessage.created_at.asc())
+            .order_by(
+                ChatMessage.created_at.desc()
+            )
+            .limit(20)
             .all()
         )
 
-        # Keep the most recent 20 messages for context.
-        previous_messages = previous_messages[-20:]
+        # Reverse to maintain chronological order.
+        previous_messages.reverse()
 
         conversation_history = [
             {
-                "role": message.role,
-                "content": message.content
+                "role": msg.role,
+                "content": msg.content
             }
-            for message in previous_messages
+            for msg in previous_messages
         ]
 
         # --------------------------------------------------
-        # 3. Nutrition context
+        # 4. NUTRITION CALCULATION
         # --------------------------------------------------
 
         nutrition = calculate_nutrition_profile(profile)
 
         # --------------------------------------------------
-        # 4. Current diet plan
+        # 5. RETRIEVE SAVED DIET PLAN
         # --------------------------------------------------
 
-        diet_plan = generate_7_day_plan(
-            db=db,
-            profile=profile
+        diet_plan = None
+
+        profile_signature = create_profile_signature(
+            profile
         )
 
+        saved_plan = (
+            db.query(DietPlan)
+            .filter(
+                DietPlan.user_id == current_user.user_id
+            )
+            .first()
+        )
+
+        if saved_plan:
+
+            # Only use the plan if the profile is unchanged.
+            if (
+                saved_plan.profile_signature
+                == profile_signature
+            ):
+
+                try:
+
+                    diet_plan = json.loads(
+                        saved_plan.plan_data
+                    )
+
+                except (
+                    json.JSONDecodeError,
+                    TypeError
+                ):
+
+                    diet_plan = None
+
+        # Important:
+        # Never regenerate the 7-day plan inside chatbot.
+        # If no valid saved plan exists, AI works without it.
+
         # --------------------------------------------------
-        # 5. Safety context
+        # 6. SAFETY CONTEXT
         # --------------------------------------------------
 
         safety_context = {
@@ -143,7 +197,7 @@ def chat_with_ai(
         }
 
         # --------------------------------------------------
-        # 6. User profile context
+        # 7. USER PROFILE CONTEXT
         # --------------------------------------------------
 
         profile_context = {
@@ -168,11 +222,11 @@ def chat_with_ai(
         }
 
         # --------------------------------------------------
-        # 7. Ask local AI
+        # 8. GENERATE AI RESPONSE
         # --------------------------------------------------
 
         answer = create_ai_response(
-            user_message=data.message,
+            user_message=message_text,
             profile=profile_context,
             nutrition=nutrition,
             diet_plan=diet_plan,
@@ -180,22 +234,21 @@ def chat_with_ai(
             conversation_history=conversation_history,
         )
 
+        if not answer or not answer.strip():
+            raise RuntimeError(
+                "AI returned an empty response."
+            )
+
         # --------------------------------------------------
-        # 8. Save user message
+        # 9. SAVE CONVERSATION
         # --------------------------------------------------
 
         user_message = ChatMessage(
             conversation_id=conversation.conversation_id,
             user_id=current_user.user_id,
             role="user",
-            content=data.message
+            content=message_text
         )
-
-        db.add(user_message)
-
-        # --------------------------------------------------
-        # 9. Save AI response
-        # --------------------------------------------------
 
         assistant_message = ChatMessage(
             conversation_id=conversation.conversation_id,
@@ -204,23 +257,28 @@ def chat_with_ai(
             content=answer
         )
 
+        db.add(user_message)
         db.add(assistant_message)
 
         db.commit()
 
         # --------------------------------------------------
-        # 10. Return response
+        # 10. RESPONSE
         # --------------------------------------------------
 
         return {
             "conversation_id": conversation.conversation_id,
-            "message": data.message,
+            "message": message_text,
             "response": answer,
             "user": {
                 "user_id": current_user.user_id,
                 "username": current_user.username,
             }
         }
+
+    except HTTPException:
+        db.rollback()
+        raise
 
     except ValueError as error:
         db.rollback()
@@ -234,6 +292,14 @@ def chat_with_ai(
         db.rollback()
 
         raise HTTPException(
-            status_code=500,
+            status_code=503,
             detail=str(error)
+        )
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Something went wrong. Please try again."
         )

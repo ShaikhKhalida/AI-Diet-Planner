@@ -417,3 +417,285 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* MARKDOWN MESSAGE FORMATTING */
+
+.markdown-content {
+    width: 100%;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.markdown-content> :first-child {
+    margin-top: 0;
+}
+
+.markdown-content> :last-child {
+    margin-bottom: 0;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+    margin: 18px 0 10px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.markdown-content h1 {
+    font-size: 1.3rem;
+}
+
+.markdown-content h2 {
+    font-size: 1.15rem;
+}
+
+.markdown-content h3 {
+    font-size: 1.05rem;
+}
+
+.markdown-content p {
+    margin: 10px 0;
+}
+
+.markdown-content strong {
+    font-weight: 700;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+    padding-left: 24px;
+    margin: 12px 0;
+}
+
+.markdown-content li {
+    margin: 6px 0;
+    padding-left: 3px;
+}
+
+.markdown-content li::marker {
+    color: #a78bfa;
+}
+
+.markdown-content blockquote {
+    border-left: 3px solid #8b5cf6;
+    padding: 8px 14px;
+    margin: 14px 0;
+    background: rgba(139, 92, 246, 0.08);
+    border-radius: 0 8px 8px 0;
+}
+
+.markdown-content hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 18px 0;
+}
+
+
+/* MARKDOWN TABLES */
+
+.markdown-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+    display: block;
+    overflow-x: auto;
+}
+
+.markdown-content th,
+.markdown-content td {
+    padding: 11px 13px;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    white-space: normal;
+    min-width: 85px;
+}
+
+.markdown-content th {
+    background: rgba(139, 92, 246, 0.16);
+    font-weight: 700;
+}
+
+.markdown-content tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+
+/* =================================
+   AI ASSISTANT - WIDE DESKTOP LAYOUT
+================================= */
+
+.assistant-shell {
+    width: min(1200px, calc(100% - 64px)) !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+.assistant-header {
+    width: 100%;
+}
+
+.assistant-scroll {
+    width: 100%;
+}
+
+.message-list {
+    width: 100%;
+}
+
+.message-row.assistant {
+    width: 100%;
+}
+
+.message-row.assistant .message-bubble {
+    width: min(100%, 1050px);
+    max-width: 1050px;
+}
+
+.message-row.user .message-bubble {
+    max-width: 75%;
+}
+
+.markdown-content table {
+    width: 100%;
+    table-layout: auto;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .assistant-shell {
+        width: calc(100% - 24px) !important;
+    }
+    .message-row.assistant .message-bubble {
+        width: 100%;
+    }
+    .message-row.user .message-bubble {
+        max-width: 90%;
+    }
+    .markdown-content table {
+        min-width: 650px;
+    }
+}
+
+
+/* FINAL CHAT LAYOUT FIX */
+
+.message-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.message-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+.message-row.assistant {
+    justify-content: flex-start;
+}
+
+.message-row.user {
+    justify-content: flex-end;
+}
+
+.message-row.assistant .message-bubble {
+    width: calc(100% - 45px);
+    max-width: 1050px;
+}
+
+.message-row.user .message-bubble {
+    width: fit-content;
+    max-width: 75%;
+    margin-left: auto;
+}
+
+.message-icon {
+    flex-shrink: 0;
+}
+
+.markdown-content {
+    min-width: 0;
+}
+
+.markdown-content table {
+    min-width: 750px;
+}
+
+.assistant-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 25px;
+}
+
+.assistant-input-bar {
+    position: relative;
+    z-index: 5;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .message-row.assistant .message-bubble {
+        width: calc(100% - 40px);
+    }
+    .message-row.user .message-bubble {
+        max-width: 90%;
+    }
+}
+
+
+/* FULL WIDTH CHAT EXPERIENCE */
+
+.assistant-shell {
+    width: calc(100% - 80px) !important;
+    max-width: 1500px !important;
+    margin: 0 auto !important;
+}
+
+.assistant-header {
+    width: 100%;
+}
+
+.assistant-scroll {
+    width: 100%;
+}
+
+.message-list {
+    width: 100%;
+}
+
+.message-row.assistant .message-bubble {
+    width: calc(100% - 55px) !important;
+    max-width: 1250px !important;
+}
+
+.message-row.user .message-bubble {
+    max-width: 75%;
+}
+
+
+/* Give tables more room */
+
+.markdown-content table {
+    width: 100%;
+    min-width: 850px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .assistant-shell {
+        width: calc(100% - 24px) !important;
+    }
+    .message-row.assistant .message-bubble {
+        width: calc(100% - 45px) !important;
+    }
+}

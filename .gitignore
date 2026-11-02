@@ -48,3 +48,18 @@ android/local.properties
 *.log
 .DS_Store
 Thumbs.db
+
+# Python environment files
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+
+# Local databases
+*.db

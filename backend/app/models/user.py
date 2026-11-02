@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, DateTime
-from datetime import datetime
+from datetime import datetime, timezone
 
 from app.database import Base
 
@@ -30,6 +30,13 @@ class User(Base):
         nullable=False
     )
 
+    phone_number = Column(
+        String(20),
+        unique=True,
+        index=True,
+        nullable=True
+    )
+
     password_hash = Column(
         String(255),
         nullable=False
@@ -37,5 +44,5 @@ class User(Base):
 
     created_at = Column(
         DateTime,
-        default=datetime.utcnow
-    )
+        default=lambda: datetime.now(timezone.utc).replace(tzinfo=None)
+   )

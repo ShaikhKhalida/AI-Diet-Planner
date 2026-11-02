@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Bot, Send, Sparkles, User } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 import api from "../services/api";
 import "./AiAssistant.css";
@@ -35,12 +37,17 @@ export default function AiAssistant() {
 
   async function sendMessage(text) {
     const trimmed = text.trim();
+
     if (!trimmed || sending) return;
 
     setError("");
     setInput("");
 
-    setMessages((prev) => [...prev, { role: "user", content: trimmed }]);
+    setMessages((prev) => [
+      ...prev,
+      { role: "user", content: trimmed },
+    ]);
+
     setSending(true);
 
     try {
@@ -49,19 +56,27 @@ export default function AiAssistant() {
         conversation_id: conversationId,
       });
 
-      const reply = response.data?.response || "Sorry, I didn't get a response back.";
+      const reply =
+        response.data?.response ||
+        "Sorry, I didn't get a response back.";
 
       if (response.data?.conversation_id) {
         setConversationId(response.data.conversation_id);
       }
 
-      setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: reply },
+      ]);
     } catch (err) {
       console.error("AI chat error:", err);
+
       setError(
-        err?.response?.data?.detail || "Couldn't reach your AI assistant."
+        err?.response?.data?.detail ||
+          "Couldn't reach your AI assistant."
       );
-      setMessages((prev) => prev.slice(0, -1)); // roll back the optimistic user message on failure
+
+      setMessages((prev) => prev.slice(0, -1));
     } finally {
       setSending(false);
     }
@@ -78,26 +93,29 @@ export default function AiAssistant() {
       <div className="ambient-orb ambient-orb-b" aria-hidden="true" />
 
       <div className="assistant-shell">
+
         {/* HEADER */}
         <header className="assistant-header">
           <button
-  type="button"
-  className="back-button"
-  onClick={() => navigate("/dashboard")}
->
-  <ArrowLeft size={16} />
-  Dashboard
-</button>
+            type="button"
+            className="back-button"
+            onClick={() => navigate("/dashboard")}
+          >
+            <ArrowLeft size={16} />
+            Dashboard
+          </button>
 
           <div className="assistant-heading">
             <div className="assistant-avatar">
               <Bot size={20} />
             </div>
+
             <div>
               <span className="assistant-kicker">
                 <span className="kicker-dot" />
                 AI Nutrition Coach
               </span>
+
               <h1>Your nutrition assistant</h1>
             </div>
           </div>
@@ -112,10 +130,12 @@ export default function AiAssistant() {
               <div className="empty-icon">
                 <Sparkles size={26} />
               </div>
+
               <h2>Ask me anything about your nutrition</h2>
+
               <p>
-                I know your profile, targets and diet plan — ask about meals,
-                swaps, or how to hit your goals today.
+                I know your profile, targets and diet plan — ask about
+                meals, swaps, or how to hit your goals today.
               </p>
 
               <div className="suggestion-grid">
@@ -125,6 +145,7 @@ export default function AiAssistant() {
                     type="button"
                     className="suggestion-chip"
                     onClick={() => sendMessage(s)}
+                    disabled={sending}
                   >
                     {s}
                   </button>
@@ -149,7 +170,20 @@ export default function AiAssistant() {
                         <Bot size={14} />
                       )}
                     </div>
-                    <div className="message-bubble">{msg.content}</div>
+
+                    <div className="message-bubble">
+                      {msg.role === "assistant" ? (
+                        <div className="markdown-content">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                          >
+                            {msg.content}
+                          </ReactMarkdown>
+                        </div>
+                      ) : (
+                        msg.content
+                      )}
+                    </div>
                   </motion.div>
                 ))}
               </AnimatePresence>
@@ -163,6 +197,7 @@ export default function AiAssistant() {
                   <div className="message-icon">
                     <Bot size={14} />
                   </div>
+
                   <div className="message-bubble typing">
                     <span />
                     <span />
@@ -173,11 +208,18 @@ export default function AiAssistant() {
             </div>
           )}
 
-          {error && <div className="assistant-error">{error}</div>}
+          {error && (
+            <div className="assistant-error">
+              {error}
+            </div>
+          )}
         </div>
 
         {/* INPUT */}
-        <form className="assistant-input-bar" onSubmit={handleSubmit}>
+        <form
+          className="assistant-input-bar"
+          onSubmit={handleSubmit}
+        >
           <input
             type="text"
             value={input}
@@ -185,7 +227,11 @@ export default function AiAssistant() {
             placeholder="Ask about your meals, macros, or goals..."
             disabled={sending}
           />
-          <button type="submit" disabled={sending || !input.trim()}>
+
+          <button
+            type="submit"
+            disabled={sending || !input.trim()}
+          >
             <Send size={16} />
           </button>
         </form>

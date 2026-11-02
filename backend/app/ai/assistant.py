@@ -1,9 +1,30 @@
+import os
 import json
-import requests
+from groq import Groq
+
+GROQ_MODEL = "openai/gpt-oss-120b"
 
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = "llama3.2:3b"
+def compact_context(data, max_chars=1500):
+    """Keep context small to avoid token limits."""
+
+    try:
+        if data is None:
+            return "Not available"
+
+        text = json.dumps(
+            data,
+            ensure_ascii=False,
+            default=str
+        )
+
+        if len(text) > max_chars:
+            text = text[:max_chars] + "... (trimmed)"
+
+        return text
+
+    except Exception:
+        return str(data)[:max_chars]
 
 
 def create_ai_response(
@@ -14,183 +35,87 @@ def create_ai_response(
     safety_context: dict,
     conversation_history: list | None = None,
 ):
-    """
-    Generate a natural conversational response using
-    the local Ollama LLM.
-    """
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise RuntimeError("Groq API key is missing.")
+
+    client = Groq(api_key=api_key)
 
     system_prompt = f"""
-You are the AI Assistant inside an application called
-AI Diet Planner.
-
-You are a genuine conversational AI assistant.
-
-Your job is to understand the user's meaning, intent,
-context and follow-up questions naturally.
+You are the AI Diet Assistant inside AI Diet Planner.
 
 PERSONALITY:
-- Be friendly, natural and conversational.
-- Talk like an intelligent personal assistant.
-- Do NOT behave like a keyword-based chatbot.
-- Do NOT use fixed keyword responses.
-- Understand different ways of asking the same question.
-- Remember the information provided in this request.
-- Give practical and easy-to-understand answers.
-- Do not unnecessarily repeat the user's entire profile.
-- Keep normal answers concise but useful.
+- Friendly, intelligent and conversational.
+- Give natural, helpful answers.
+- Use simple English or Hindi based on the user's language.
+- Understand follow-up questions.
+- Avoid unnecessary lengthy responses.
 
 USER PROFILE:
-{json.dumps(profile, indent=2, default=str)}
+{compact_context(profile, 1000)}
 
-PERSONALIZED NUTRITION:
-{json.dumps(nutrition, indent=2, default=str)}
+NUTRITION INFORMATION:
+{compact_context(nutrition, 1000)}
 
-CURRENT 7-DAY DIET PLAN:
-{json.dumps(diet_plan, indent=2, default=str)}
+DIET PLAN SUMMARY:
+{compact_context(diet_plan, 1500)}
 
-APPLICATION SAFETY CONTEXT:
-{json.dumps(safety_context, indent=2, default=str)}
+SAFETY INFORMATION:
+{compact_context(safety_context, 1000)}
 
-IMPORTANT SAFETY RULES:
-
-1. The application's safety rules always have priority.
-
-2. Never override an allergy restriction.
-
-3. Never ignore a medical condition.
-
-4. Never diagnose a medical condition.
-
-5. Never claim to cure or treat a disease.
-
-6. Never tell the user to stop prescribed medication.
-
-7. If a question requires medical judgment,
-   recommend consulting an appropriate qualified professional.
-
-8. Respect the user's diet type and food preferences.
-
-9. Use the provided nutrition information when available.
-
-10. Do not invent precise nutrition values when relevant
-    application data is already available.
-
-11. If the application safety context indicates that something
-    is unsafe for this user, do not recommend it as a normal option.
-
-12. When appropriate, suggest a safer alternative.
-
-NUTRITION BEHAVIOR:
-
-When answering questions about meals, consider:
-- user's goal
-- calorie target
-- protein target
-- carbohydrate target
-- fat target
-- fiber target
-- diet type
-- allergies
-- medical conditions
-- safety context
-- current 7-day diet plan
-
-CONVERSATION:
-
-Users may ask questions such as:
-
-"Can I eat this?"
-
-"What should I have tonight?"
-
-"I'm bored of today's dinner. Give me something else."
-
-"Can I replace rice?"
-
-"Why can't I have this?"
-
-"I have a busy day tomorrow. What should I eat?"
-
-These are examples only.
-
-Do not respond using keyword matching or fixed templates.
-
-Understand the actual meaning of the user's message.
-
-If the user asks a simple question, give a simple answer.
-
-If the user asks for an explanation, explain it.
-
-If the user asks for an alternative meal, use the available
-diet-plan and nutrition context.
-
-If the user asks something unclear, ask a short clarification
-question instead of guessing.
-
-MEDICAL DISCLAIMER:
-
-You are a nutrition assistant, not a doctor.
-For medical decisions, diagnosis, treatment or medication,
-recommend professional medical advice.
-
-Now answer the user's message naturally.
-
-USER MESSAGE:
-{user_message}
+RULES:
+1. Consider allergies and medical conditions.
+2. Never recommend starvation or extreme dieting.
+3. Never prescribe medicines or diagnose diseases.
+4. Never invent health information.
+5. Give practical nutrition suggestions.
+6. Do not claim to modify saved diet plans.
+7. Recommend professional medical advice for medical diet decisions.
+8. Answer general questions naturally.
+9. If information is unavailable, say so clearly.
 """
 
     messages = [
-    {
-        "role": "system",
-        "content": system_prompt,
-    }
-]
+        {
+            "role": "system",
+            "content": system_prompt
+        }
+    ]
 
+    # Limit conversation history
     if conversation_history:
-     messages.extend(conversation_history)
+        for item in conversation_history[-6:]:
+            role = item.get("role", "user")
+            content = item.get("content", "")
 
-    messages.append(
-    {
+            if role in ("user", "assistant") and content:
+                messages.append({
+                    "role": role,
+                    "content": str(content)[:700]
+                })
+
+    messages.append({
         "role": "user",
-        "content": user_message,
-    }
-)
-
-    payload = {
-    "model": MODEL,
-    "messages": messages,
-    "stream": False,
-}
+        "content": str(user_message)[:1500]
+    })
 
     try:
-        response = requests.post(
-            OLLAMA_URL,
-            json=payload,
-            timeout=120,
+        response = client.chat.completions.create(
+            model=GROQ_MODEL,
+            messages=messages,
+            max_completion_tokens=800
         )
 
-        response.raise_for_status()
+        answer = response.choices[0].message.content
 
-        result = response.json()
+        if not answer:
+            raise RuntimeError("AI returned an empty response.")
 
-        return result["message"]["content"]
+        return answer.strip()
 
-    except requests.exceptions.ConnectionError:
-        raise RuntimeError(
-            "Ollama is not running. Please start Ollama and try again."
-        )
+    except Exception as error:
+        if isinstance(error, RuntimeError):
+            raise
 
-    except requests.exceptions.Timeout:
-        raise RuntimeError(
-            "The local AI model took too long to respond."
-        )
-
-    except requests.exceptions.RequestException as error:
-        raise RuntimeError(
-            f"Ollama request failed: {str(error)}"
-        )
-
-    except (KeyError, json.JSONDecodeError):
-        raise RuntimeError(
-            "Invalid response received from Ollama."
-        )
+        raise RuntimeError(f"AI Assistant error: {str(error)}")
